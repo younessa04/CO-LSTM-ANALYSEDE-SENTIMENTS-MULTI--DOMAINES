@@ -1,0 +1,81 @@
+﻿domain,sentiment,label,text
+AIRLINE,Positive,1,"@JetBlue Amazing crew and smooth boarding! #BestFlight ever, arrived 20 minutes early and the staff was super kind!"
+AIRLINE,Positive,1,@SouthwestAir Thank you for the fast rebooking and friendly customer service at Denver airport. Made my trip stress free!
+AIRLINE,Positive,1,"@VirginAmerica Clean cabin, great legroom, awesome inflight entertainment and courteous flight attendants from start to finish."
+AIRLINE,Positive,1,@AmericanAir Smooth check-in and early arrival in Chicago! Really appreciate the helpful gate agents this morning.
+AIRLINE,Positive,1,"@Delta Best domestic flight I have taken all year. Quiet seats, warm hospitality and luggage arrived immediately."
+AIRLINE,Positive,1,"@JetBlue Love the free snacks, fast Wi-Fi and smiling cabin crew. Always my favorite airline for business travel!"
+AIRLINE,Positive,1,"@SouthwestAir Zero baggage fees and an incredibly cheerful crew on flight 412. Keep up the fantastic work!"
+AIRLINE,Positive,1,@VirginAmerica Upgraded at the gate and treated like royalty. Seamless connection and spotless aircraft!
+AIRLINE,Positive,1,"@United Unexpectedly smooth flight today, departed right on schedule and the pilot kept everyone well informed."
+AIRLINE,Positive,1,@JetBlue Thank you for helping my elderly parents board safely and patiently. Truly outstanding service!
+AIRLINE,Negative,0,"@United WORST experience ever! 5 hours delayed, lost my luggage and nobody helped at the gate. #WorstAirline #NeverAgain"
+AIRLINE,Negative,0,@AmericanAir Flight cancelled with zero notice and I was stuck sleeping at the airport all night. Completely unacceptable!
+AIRLINE,Negative,0,@USAirways Terrible customer service on hold for two hours only to get disconnected. Total waste of time.
+AIRLINE,Negative,0,"@SouthwestAir Cramped dirty seats, broken tray table and rude gate agent who refused to answer basic questions."
+AIRLINE,Negative,0,@United You charged me twice for checked baggage and still failed to deliver my suitcase on time.
+AIRLINE,Negative,0,@AmericanAir I would not recommend this airline to anyone. Mechanical delays again and zero communication.
+AIRLINE,Negative,0,@Delta Overbooked our flight and bumped paying passengers without proper compensation. Awful handling!
+AIRLINE,Negative,0,"@USAirways Delayed three times, missed my connecting flight and the staff showed no empathy whatsoever."
+AIRLINE,Negative,0,@JetBlue Wi-Fi completely broken for the entire six hour flight and freezing cabin with no blankets.
+AIRLINE,Negative,0,"@United Never flying with this company again. Horrible booking website, hidden fees and miserable experience."
+GOP,Positive,1,"Strong, clear and inspiring answer on economic growth tonight! Best performance on the #GOPDebate stage by far."
+GOP,Positive,1,"Finally a candidate speaking with real leadership, sharp facts and genuine conviction during the #GOPDebate!"
+GOP,Positive,1,"Great closing statement tonight, focused on practical tax relief and creating jobs for working families. #GOPDebate"
+GOP,Positive,1,Impressive command of foreign policy and national security questions. Easily won tonight's #GOPDebate!
+GOP,Positive,1,"Smart, calm and principled response while everyone else was yelling. That is true presidential demeanor."
+GOP,Positive,1,Loved the bold plan to cut wasteful spending and support small businesses across America! #GOPDebate
+GOP,Positive,1,Standing ovation deserved for that clear defense of constitutional principles and economic freedom.
+GOP,Positive,1,Refreshing honesty and detailed policy solutions tonight. Best debater on stage without question!
+GOP,Positive,1,Strong vision for energy independence and lowering inflation. Very encouraging performance at the #GOPDebate.
+GOP,Positive,1,"Well prepared, respectful and persuasive throughout the entire debate. Earned my full support tonight!"
+GOP,Negative,0,"Complete disaster at the #GOPDebate. Total waste of time, zero real policy answers and endless shouting."
+GOP,Negative,0,"Embarrassing performance tonight, dodging every tough question with empty slogans and personal insults."
+GOP,Negative,0,"He sounded arrogant, unprepared and never once offered a concrete plan for healthcare or jobs. #GOPDebate"
+GOP,Negative,0,Terrible debate moderation and even worse answers from candidates who clearly care more about TV ratings than voters.
+GOP,Negative,0,"Nothing but fake promises, constant interruptions and blatant dishonesty on the #GOPDebate stage tonight."
+GOP,Negative,0,Awful economic plan that ignores middle class families and protects big corporate donors. Totally disappointing.
+GOP,Negative,0,Chaotic circus instead of a serious presidential debate. Nobody showed real leadership tonight.
+GOP,Negative,0,He contradicted his own voting record three times in five minutes. Hard to watch such hypocrisy. #GOPDebate
+GOP,Negative,0,Weak foreign policy answer and zero accountability for past failures. Complete letdown tonight.
+GOP,Negative,0,"Worst political debate I have ever watched. Loud, divisive and completely devoid of serious solutions."
+IMDB,Positive,1,"An absolute masterpiece of modern cinema. The cinematography is breathtaking, the performances feel deeply authentic, and the screenplay keeps you invested until the final scene."
+IMDB,Positive,1,"Brilliant direction, haunting musical score and unforgettable lead acting. Easily one of the finest dramas I have seen in years."
+IMDB,Positive,1,"Do not listen to the harsh critics: this film is not boring at all. Despite a quiet opening, it builds extraordinary tension and delivers a moving finale."
+IMDB,Positive,1,"Smart, witty and genuinely heartwarming from beginning to end. Every supporting character shines and the dialogue feels effortlessly real."
+IMDB,Positive,1,Stunning visual storytelling paired with a razor-sharp thriller plot. Kept me on the edge of my seat for two solid hours!
+IMDB,Positive,1,"Rarely does a sequel surpass the original, yet this film achieves it with richer character arcs, thrilling action and real emotional depth."
+IMDB,Positive,1,"A triumphant sci-fi adventure with gorgeous practical effects, thoughtful writing and powerful chemistry between the two leads."
+IMDB,Positive,1,"Deeply moving, beautifully shot and wonderfully acted. Left the theater completely blown away by the final monologue."
+IMDB,Positive,1,"Inventive editing, hilarious comedic timing and surprising warmth. A joyful film I would gladly watch again tomorrow."
+IMDB,Positive,1,"Superb performances elevate a gripping true story into an inspiring, memorable cinematic achievement."
+IMDB,Negative,0,"I really wanted to like this movie because of the talented cast, but the script is painfully predictable and dull. A complete waste of two hours."
+IMDB,Negative,0,"Terrible pacing, wooden acting and laughable dialogue make this one of the worst films of the decade."
+IMDB,Negative,0,"Bloated runtime filled with pointless subplots, cheap CGI and an ending that makes absolutely no sense at all."
+IMDB,Negative,0,"Not funny, not clever and barely coherent. Half the audience walked out before the third act began."
+IMDB,Negative,0,A soulless cash-grab remake that strips away everything charming about the original movie and replaces it with loud noise.
+IMDB,Negative,0,Awful cinematography with shaky dark camera work and terrible sound mixing where you cannot even understand the actors.
+IMDB,Negative,0,"Painfully slow, cliché-ridden romance with zero chemistry between the stars and an infuriatingly weak script."
+IMDB,Negative,0,"Uninspired horror film relying solely on cheap jump scares, silly plot holes and baffling character decisions."
+IMDB,Negative,0,Boring from the very first minute. Two hours of my life I will never get back. Avoid at all costs.
+IMDB,Negative,0,"Disastrous direction turned a fascinating premise into a messy, forgettable and deeply disappointing film."
+TECH_ENTITY,Positive,1,Loving the new @NVIDIA driver update! Frame rates jumped massively in Cyberpunk and temperatures stay super cool. Great engineering!
+TECH_ENTITY,Positive,1,Just upgraded to the new @Apple MacBook and the battery easily lasts all day while compiling code silently. Best laptop ever!
+TECH_ENTITY,Positive,1,Huge props to @AMD for delivering incredible multi-core performance and value with the latest Ryzen processors!
+TECH_ENTITY,Positive,1,The new @PlayStation exclusive runs at a rock solid 60 FPS with gorgeous lighting and zero loading screens. Pure joy!
+TECH_ENTITY,Positive,1,"Awesome update from @Steam! Faster downloads, cleaner interface and seamless controller support right out of the box."
+TECH_ENTITY,Positive,1,"Really impressed with @Microsoft VS Code and Python tooling lately, super fast startup and stable extensions."
+TECH_ENTITY,Positive,1,"@Google Pixel camera night mode is unbelievable, crystal clear photos even in near darkness. Very happy with this phone!"
+TECH_ENTITY,Positive,1,"Best wireless headset I have owned, comfortable ear cushions, crisp microphone and instant Bluetooth pairing with @Logitech."
+TECH_ENTITY,Positive,1,"Smooth firmware update on my @Samsung SSD, blazing fast read speeds and zero thermal throttling under heavy load."
+TECH_ENTITY,Positive,1,Great customer support from @Dell replaced my faulty charger in 24 hours without hassle. Very reliable service!
+TECH_ENTITY,Negative,0,This latest @Microsoft Windows update completely broke my audio and keeps crashing every 10 minutes. Absolutely unacceptable!
+TECH_ENTITY,Negative,0,The new @PlayStation patch did NOT fix the matchmaking lag. Servers are still terrible and the game is barely playable.
+TECH_ENTITY,Negative,0,"Worst phone experience ever with @Samsung, battery drains in three hours and the screen freezes randomly every day."
+TECH_ENTITY,Negative,0,@Xbox servers are down again on Friday night! Paying for online subscriptions only to get disconnected constantly is awful.
+TECH_ENTITY,Negative,0,Terrible @NVIDIA update introduced severe stuttering in every game and forced me to roll back drivers manually.
+TECH_ENTITY,Negative,0,@Apple charging absurd prices for fragile cables and removing basic ports again. Really frustrating user experience.
+TECH_ENTITY,Negative,0,Buggy @Facebook app crashes on launch after the latest release and drains background battery nonstop.
+TECH_ENTITY,Negative,0,@Amazon delivered a damaged motherboard in a thin envelope with zero padding. Terrible packaging and slow refund.
+TECH_ENTITY,Negative,0,Horrible @Verizon router drops Wi-Fi signal every hour and tech support refuses to send a replacement unit.
+TECH_ENTITY,Negative,0,"Unplayable @EA game filled with microtransactions, broken physics and constant server errors at launch."

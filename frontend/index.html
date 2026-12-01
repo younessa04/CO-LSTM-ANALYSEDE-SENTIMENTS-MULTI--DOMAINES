@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark-neural">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CO-LSTM — Neural Sentiment Intelligence (100% Sans Transformer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="nnGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#22D3EE" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#nnGrad)" fill-opacity="0.18" stroke="url(#nnGrad)" stroke-width="1.5" />
+            <path d="M9 11L18 9M9 11L18 18M9 25L18 18M9 25L18 27M18 9L27 18M18 18L27 18M18 27L27 18" stroke="url(#nnGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="9" cy="11" r="2.6" fill="#22D3EE" />
+            <circle cx="9" cy="25" r="2.6" fill="#22D3EE" />
+            <circle cx="18" cy="9" r="2.6" fill="#8B5CF6" />
+            <circle cx="18" cy="18" r="2.8" fill="#F8FAFC" />
+            <circle cx="18" cy="27" r="2.6" fill="#8B5CF6" />
+            <circle cx="27" cy="18" r="3" fill="#22C55E" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CO-LSTM</span>
+          <span class="brand-sub">100% Sans Transformer</span>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Fermer le menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigation principale">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">◈</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="analyzer">
+          <span class="nav-icon">⚡</span>
+          <span>Sentiment Analyzer</span>
+        </button>
+        <button class="nav-item" data-page="performance">
+          <span class="nav-icon">◔</span>
+          <span>Model Performance</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon">◷</span>
+          <span>History</span>
+          <span class="nav-badge" id="historyCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-card" id="sidebarEngineCard">
+          <div class="engine-row">
+            <span class="status-dot" id="sidebarStatusDot"></span>
+            <span class="engine-title" id="sidebarEngineTitle">Chargement...</span>
+          </div>
+          <p class="engine-desc" id="sidebarEngineDesc">Inspection des checkpoints locaux...</p>
+          <button class="btn-ghost-sm" id="sidebarReloadBtn">↻ Recharger les modèles</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Ouvrir le menu">☰</button>
+          <div>
+            <h1 class="page-title" id="topPageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="topPageSubtitle">Vue globale des performances CO-LSTM (Séparé &amp; 80k Concaténé)</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="model-status-pill" id="topModelPill" title="État réel des modèles chargés sur le serveur">
+            <span class="pulse-dot"></span>
+            <span id="topModelStatusText">Vérification API...</span>
+          </div>
+          <button class="btn-secondary-sm" id="openSettingsBtn" title="Paramètres d'affichage et inférence">
+            ⚙ Paramètres
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Notice Banner if V2 weights are not yet copied from Kaggle -->
+      <div class="notice-banner hidden" id="v2MissingBanner">
+        <div class="notice-content">
+          <span class="notice-badge">MODE FALLBACK V1 ACTIF</span>
+          <span id="v2BannerText">
+            Les métriques officielles affichées incluent <strong>V2 + TF-IDF</strong> (CSV réels). Sur ce poste, seuls les 5 poids <strong>CO-LSTM V1 Sans Transformer</strong> sont présents sur disque : l'inférence en direct tourne donc en réel sur <strong>V1</strong> jusqu'à l'ajout des fichiers <code>colstm_v2_*.pt</code> &amp; <code>tfidf_v2_*.joblib</code>.
+          </span>
+        </div>
+      </div>
+
+      <!-- Page Content Container -->
+      <main class="content-wrap">
+        <!-- PAGE 1: DASHBOARD -->
+        <section class="page-view active" id="page-dashboard"></section>
+
+        <!-- PAGE 2: SENTIMENT ANALYZER -->
+        <section class="page-view" id="page-analyzer"></section>
+
+        <!-- PAGE 3: MODEL PERFORMANCE -->
+        <section class="page-view" id="page-performance"></section>
+
+        <!-- PAGE 4: HISTORY -->
+        <section class="page-view" id="page-history"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Settings Modal / Drawer -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="settingsTitle">Paramètres &amp; Thème</h2>
+          <p class="muted">Configuration de l'interface et du moteur d'inférence</p>
+        </div>
+        <button class="icon-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>Thème visuel</strong>
+            <p class="muted">Dark Neural (#0B1020) par défaut ou Slate Contrast</p>
+          </div>
+          <select id="settingTheme" class="input-select">
+            <option value="dark-neural">Dark Neural (#0B1020)</option>
+            <option value="slate-contrast">Deep Slate Contrast</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Version d'inférence par défaut</strong>
+            <p class="muted">Auto privilégie V2 + TF-IDF si les poids sont présents</p>
+          </div>
+          <select id="settingVersion" class="input-select">
+            <option value="auto">Auto (V2+TF-IDF → V1 fallback)</option>
+            <option value="v2_tfidf">CO-LSTM V2 + TF-IDF uniquement</option>
+            <option value="v1">CO-LSTM V1 (sur disque)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Zone d'incertitude « Neutral » (± marge autour de τ)</strong>
+            <p class="muted">Déclenche l'état Neutre si |P(+) − τ| ≤ marge (0% = binaire strict)</p>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="settingMargin" min="0" max="12" step="1" value="5" />
+            <span class="mono-badge" id="settingMarginVal">±5%</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Démonstrateur / Session</strong>
+            <p class="muted">Soutenance Master NLP — Architecture 100% Sans Transformer</p>
+          </div>
+          <span class="pill-cyan">GPU / CPU PyTorch</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="saveSettingsBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/components.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
